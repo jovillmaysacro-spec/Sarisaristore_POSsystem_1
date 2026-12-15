@@ -32,9 +32,11 @@ public class productListPanel extends JPanel{
     //search bar
    
     JButton searchButton = new JButton("Search");
-    searchButton.addActionListener(e ->{
-        searchBar.getText();
+    //search button properties    
 
+    searchButton.addActionListener(e ->{
+      List <Product> results = repo.search(currentCategory, searchBar.getText());     
+      cardBuilding(results);
     });
    
     
@@ -76,23 +78,22 @@ public class productListPanel extends JPanel{
 
        public void showCategory(String category){
         currentCategory = category;
-        List<Product> products = repo.getByCategory(currentCategory);
-        cardsPanel.removeAll();
-        for(Product product : products){
-           //String label = product.replace(" ", "<br>"); //put line breaks in th label 
-           JButton productCards = new JButton(product.getName());
-     
-           cardsPanel.add(productCards);
-            //NOTE: CREATE A PRODUCT CARD CLASS
-
-        }
-        cardsPanel.revalidate();
-        cardsPanel.repaint();
-    
+       List<Product> products = repo.getByCategory(currentCategory);
+        cardBuilding(products);
     }
 
-    public void getProduct(){
-        
+    private void cardBuilding(List<Product> products){//builds the product card when category button is clicked
+        //search button properties
+    
+           //List<Product> products = repo.getByCategory(currentCategory);
+        cardsPanel.removeAll();
+        for(Product product : products){
+           JButton productCards = new JButton(product.getName());
+           cardsPanel.add(productCards);
+        }    
+        cardsPanel.revalidate();
+        cardsPanel.repaint();
+  
 
 
     }
